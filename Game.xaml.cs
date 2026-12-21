@@ -44,6 +44,51 @@ public partial class Game : ContentPage
 
         
     }
+
+    private void Mouse_moved(object sender, PointerEventArgs e)
+    {
+        var position = e.GetPosition(GameArea);
+
+        if(position.HasValue)
+            MovePaddle(position.Value.X);
+    }
+
+    private void Screen_Tapped(object sender, TappedEventArgs e)
+    {
+        var position = e.GetPosition(GameArea);
+        if (position.HasValue)
+            MovePaddle(position.Value.X);
+    }
+    private void MovePaddle(double a)
+    {
+        double paddleWidth = GameArea.Width * 0.2;
+
+        if (GameArea.Width <= 0)
+            return;
+
+        double position = (a - paddleWidth / 2) / (GameArea.Width - paddleWidth);
+
+        position = Math.Clamp(position, 0, 1);
+
+        AbsoluteLayout.SetLayoutBounds(
+            Paddle, new Rect(position, 0.95, 0.2, 0.025));
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private async void Back_Game(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
