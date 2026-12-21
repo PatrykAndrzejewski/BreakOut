@@ -10,21 +10,21 @@ namespace BreakOut
         }
 
         //start button
-        private void Start_Clicked(object sender, EventArgs e)
+        private async void Start_Clicked(object sender, EventArgs e)
         {
-            
+            await Shell.Current.GoToAsync("Game");
         }
 
         // Level Select button
-        private void LevelSelect_Clicked(object sender, EventArgs e)
+        private async void LevelSelect_Clicked(object sender, EventArgs e)
         {
-            
+            await Shell.Current.GoToAsync("LevelSelect");
         }
 
         // Setting button 
-        private void Settings_Clicked(object sender, EventArgs e)
+        private async void Settings_Clicked(object sender, EventArgs e)
         {
-            
+            await Shell.Current.GoToAsync("Settings");
         }
 
         // close button
