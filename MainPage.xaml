@@ -2,4 +2,57 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BreakOut.MainPage">
+
+
+    <Grid
+        RowDefinitions="*,Auto"
+        Padding="20">
+
+        <Label
+            Grid.Row="0"
+            BackgroundColor="MidnightBlue"
+            />
+        <VerticalStackLayout
+            Padding="0,0,0,30"
+            Grid.Row="1"
+            BackgroundColor="Black"
+            >
+
+            <Button 
+                
+                Clicked="Start_Clicked"
+                Text="StartGame"
+                FontSize="30"
+                TextColor="Yellow"
+                Margin="250,40,250,20"/>
+            
+            <Button
+                Clicked="LevelSelect_Clicked"
+                Text="Select Level"
+                FontSize="30"
+                TextColor="Yellow"
+                Margin="250,20"/>
+
+            <Button
+                Clicked="Settings_Clicked"
+                
+                Text="Settings"
+                FontSize="30"
+                TextColor="Yellow"
+                Margin="250,20"
+                />
+
+            <Button
+                Clicked="Quit_Clicked"
+                Text="Quit Game"
+                FontSize="30"
+                TextColor="Red"
+                Margin="250,20,250,200"/>
+            
+
+
+        </VerticalStackLayout>
+
+    </Grid>
+
 </ContentPage>
