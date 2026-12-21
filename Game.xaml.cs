@@ -7,9 +7,6 @@ public partial class Game : ContentPage
 	public Game()
 	{
 		InitializeComponent();
-        
-        
-
 	}
     //game running check
     private bool gameRunning = false;
@@ -40,7 +37,7 @@ public partial class Game : ContentPage
         }
 
         //verifies that the countdown is done and changes the text to gl for one sec
-        CountDown.Text = "GL";
+        CountDown.Text = "GoodLuck";
         await Task.Delay(1000);
         //gets rid of the countdown and starts the game
         CountDown.IsVisible = false;
@@ -61,10 +58,12 @@ public partial class Game : ContentPage
         while (gameRunning)
         {
             if (GameArea.Width > 0 && GameArea.Height > 0)//makes sure the game area is a valid shap before running it
+            {
                 MovePinBall();
+                PaddleCollision();
+            }
 
-
-            await Task.Delay(8);//sets the speed of the game
+            await Task.Delay(10);//sets the speed of the game
         }
         
     }
@@ -116,8 +115,24 @@ public partial class Game : ContentPage
 
         AbsoluteLayout.SetLayoutBounds(
             PinBall, new Rect(ball_x, ball_y, ballSize, ballSize));//sets the ball position and size
+    }
 
+    private void PaddleCollision()
+    {
+        if (PinBall.Bounds.IntersectsWith(Paddle.Bounds) && ball_speedy > 0) // checks the paddle bounds hit the ball
+        {
+            
 
+            double paddleCenter = Paddle.X + Paddle.Width / 2;//gets the center of the paddle
+            double ballCenter = PinBall.X + PinBall.Width / 2;//gets the center of the ball
+
+            double hitPosition = (ballCenter - paddleCenter) / (Paddle.Width / 2);//gets the position of the ball hit on the paddle
+
+            hitPosition = Math.Clamp(hitPosition, -1, 1);//makes sure the hit position is valid
+
+            ball_speedx = hitPosition * 0.005;//changes the ball speed based on the hit position
+            ball_speedy = -ball_speedy;//reverses the ball direction when it hits the paddle
+        }
     }
 
 
