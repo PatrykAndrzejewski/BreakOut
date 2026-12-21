@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace BreakOut;
 
 public partial class Game : ContentPage
@@ -9,6 +11,16 @@ public partial class Game : ContentPage
         
 
 	}
+    //game running check
+    private bool gameRunning = false;
+    //ball variables
+    //ball starting position
+    private double ball_x = 0.5;
+    private double ball_y = 0.5;
+
+    //ballSpeed on axis
+    private double ball_speedx = 0.000;
+    private double ball_speedy = 0.005;
 
     //a field with the countdown timer that runs the game after its done
     private async Task Count_down()
@@ -32,16 +44,28 @@ public partial class Game : ContentPage
         await Task.Delay(1000);
         //gets rid of the countdown and starts the game
         CountDown.IsVisible = false;
-        GameRun();
+        await GameRun();
     }
 
 
 
-    //field that runs when the game is started
+    //async method that runs the game
     private async Task GameRun()
     {
-        
+        //makes the game visible
+        GameArea.IsVisible = true;
 
+        //sets gameRunning to true
+        gameRunning = true;
+
+        while (gameRunning)
+        {
+            if (GameArea.Width > 0 && GameArea.Height > 0)//makes sure the game area is a valid shap before running it
+                MovePinBall();
+
+
+            await Task.Delay(8);//sets the speed of the game
+        }
         
     }
 
@@ -52,26 +76,47 @@ public partial class Game : ContentPage
         if(position.HasValue)
             MovePaddle(position.Value.X);
     }
-
+    //moves the paddle when the screen is tapped
     private void Screen_Tapped(object sender, TappedEventArgs e)
     {
-        var position = e.GetPosition(GameArea);
+        var position = e.GetPosition(GameArea);//gets the position of the tap on the screen
         if (position.HasValue)
-            MovePaddle(position.Value.X);
+            MovePaddle(position.Value.X);//if the position is valid it moves the paddle
     }
+
+    //moves the paddle based on the mouse position on the screen
     private void MovePaddle(double a)
     {
-        double paddleWidth = GameArea.Width * 0.2;
+        double paddleWidth = GameArea.Width * 0.2;//sets the paddle width based on the screen size
 
         if (GameArea.Width <= 0)
-            return;
+            return;//if the screeb width is not a valid size it dosent run
 
-        double position = (a - paddleWidth / 2) / (GameArea.Width - paddleWidth);
+        double position = (a - paddleWidth / 2) / (GameArea.Width - paddleWidth);//sets the paddle position based on the mouse position and the screen size
 
-        position = Math.Clamp(position, 0, 1);
+        position = Math.Clamp(position, 0, 1);//makes sure the paddle dosent go off the screen
+
+        AbsoluteLayout.SetLayoutBounds(Paddle, new Rect(position, 0.95, 0.2, 0.025));//sets the paddle position and size
+
+    }
+
+    //ball movement method
+    private void MovePinBall()
+    {
+
+        ball_x += ball_speedx;//subscribes the ball position x to the ball speed x
+        ball_y += ball_speedy;//dose the same thing for y cordinates
+
+        if (ball_x <= 0 || ball_x >= 1)
+            ball_speedx = -ball_speedx;//reverses the ball movement when the ball hits the side of the screen
+        if (ball_y <= 0 || ball_y >= 1)
+            ball_speedy = -ball_speedy;//dose the same this but for the y cordinates
+
+        double ballSize = Math.Min(GameArea.Width, GameArea.Height) * 0.025;//changes the ball size based on the screen size
 
         AbsoluteLayout.SetLayoutBounds(
-            Paddle, new Rect(position, 0.95, 0.2, 0.025));
+            PinBall, new Rect(ball_x, ball_y, ballSize, ballSize));//sets the ball position and size
+
 
     }
 
@@ -91,11 +136,15 @@ public partial class Game : ContentPage
 
     private async void Back_Game(object sender, EventArgs e)
     {
+        gameRunning = false;
         await Shell.Current.GoToAsync("..");
+        
+
+
     }
-    private void Start_Game_Click(object sender,EventArgs e)
+    private async void Start_Game_Click(object sender,EventArgs e)
     {
 
-        Count_down();
+        await Count_down();
     }
 }
