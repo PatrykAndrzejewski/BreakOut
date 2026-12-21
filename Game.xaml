@@ -3,19 +3,49 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BreakOut.Game"
              Title="Game">
-    <VerticalStackLayout>
-        
-        <Label
-            Text="Game Page"
-            FontSize="30"
-            HorizontalOptions="Center"
-            VerticalOptions="CenterAndExpand" />
-        <Button
-            Text="To Main Page"
-            Clicked="Back_Game"
-            Background="Beige"
-            TextColor="Black"
-            HorizontalOptions="Center"/>
+    <Grid
+        Padding="20"
+        RowDefinitions="*,Auto"
+        >
 
-    </VerticalStackLayout>
+        <Button
+            x:Name="StartButton"
+            Grid.Row="0"
+            Text="Start"
+            Clicked="Start_Game_Click"
+            TextColor="Black"
+            FontSize="60"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Background="Transparent"
+            
+            
+            />
+        <Label 
+            
+            Grid.Row="0"
+            Text="3"
+            x:Name="CountDown"
+            TextColor="Red"
+            FontSize="60"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsVisible="False"
+            
+            />
+        <Button
+            Grid.Row="1"
+            Text="Back"
+            Clicked="Back_Game"
+            BackgroundColor="Beige"
+            TextColor="Black"
+            HorizontalOptions="End"
+            Padding="25,0"
+            
+            
+            />
+
+    </Grid>
+
+
 </ContentPage>
