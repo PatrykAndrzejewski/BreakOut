@@ -6,14 +6,15 @@
     <Grid
         Padding="20"
         RowDefinitions="*,Auto"
+        
         >
-
+       
         <Button
             x:Name="StartButton"
             Grid.Row="0"
             Text="Start"
             Clicked="Start_Game_Click"
-            TextColor="Black"
+            TextColor="White"
             FontSize="60"
             HorizontalOptions="Center"
             VerticalOptions="Center"
@@ -33,6 +34,30 @@
             IsVisible="False"
             
             />
+        <AbsoluteLayout
+            Grid.Row="0"
+            x:Name="GameArea"
+            BackgroundColor="Black"
+            IsVisible="True">
+            
+            
+            <AbsoluteLayout.GestureRecognizers>
+
+                <PointerGestureRecognizer
+                    PointerMoved="Mouse_moved"/>
+
+                <TapGestureRecognizer
+                    Tapped="Screen_Tapped"/>
+                
+            </AbsoluteLayout.GestureRecognizers>
+            
+            <BoxView
+                x:Name="Paddle"
+                Color="White"
+                AbsoluteLayout.LayoutBounds="0.5,0.95,120,20"
+                AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+
         <Button
             Grid.Row="1"
             Text="Back"
@@ -44,6 +69,8 @@
             
             
             />
+       
+
 
     </Grid>
 
