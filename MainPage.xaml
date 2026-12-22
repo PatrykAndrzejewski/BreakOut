@@ -12,6 +12,17 @@
             Grid.Row="0"
             BackgroundColor="MidnightBlue"/>
 
+        <Label
+            Grid.Row="0"
+            Text="BREAKOUT"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            FontSize="150"
+            TextDecorations="Underline"
+            TextColor="MediumPurple"
+            />
+            
+
         <Grid Grid.Row="1"
               ColumnDefinitions="*,2*,*"
               BackgroundColor="Black">
