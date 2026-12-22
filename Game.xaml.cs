@@ -19,6 +19,13 @@ public partial class Game : ContentPage
     private double ball_speedx = 0.000;
     private double ball_speedy = 0.005;
 
+    //brickers
+    //a list that holds the bricks
+    private List<BoxView> Bricks = new List<BoxView>();
+
+    //levels
+    private int currentLevel = 1;
+
     //a field with the countdown timer that runs the game after its done
     private async Task Count_down()
     {
@@ -52,6 +59,9 @@ public partial class Game : ContentPage
         //makes the game visible
         GameArea.IsVisible = true;
 
+        //bricks setup
+        LoadLevel(currentLevel);
+
         //sets gameRunning to true
         gameRunning = true;
 
@@ -61,6 +71,8 @@ public partial class Game : ContentPage
             {
                 MovePinBall();
                 PaddleCollision();
+                BrickCollision();
+
             }
 
             await Task.Delay(10);//sets the speed of the game
@@ -133,6 +145,75 @@ public partial class Game : ContentPage
             ball_speedx = hitPosition * 0.005;//changes the ball speed based on the hit position
             ball_speedy = -ball_speedy;//reverses the ball direction when it hits the paddle
         }
+    }
+
+    //bricks
+    private void GenerateBricks(int rows, int columns)
+    {
+        double spacing = 0.01;
+
+        double brickWidth = (1.0 / columns) - spacing;
+        double brickhight = 0.04;
+
+        for (int row = 0;row < rows;row++)
+        {
+            for (int col = 0;col < columns;col++)
+            {
+                BoxView brick = new BoxView();
+
+                brick.Color = Colors.Red;
+                brick.InputTransparent = true;
+
+                double x = (col * (brickWidth + spacing) + spacing / 2) / (1 - brickWidth);
+
+                double y = row * 0.05 + 0.02;
+
+                AbsoluteLayout.SetLayoutFlags(brick, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.All);
+
+                AbsoluteLayout.SetLayoutBounds(brick, new Rect(x, y, brickWidth, brickhight));
+
+                GameArea.Children.Add(brick);
+                Bricks.Add(brick);
+            }
+        }
+    }
+
+    //load level hear for a bit befor i make le level select
+    private void LoadLevel(int level)
+    {
+        switch (level)
+        {
+            case 1:
+                GenerateBricks(2, 5);
+                break;
+
+            case 2:
+                GenerateBricks(3, 8);
+                break;
+
+            case 3:
+                GenerateBricks(5, 10);
+                break;
+        }
+    }
+
+    //brick collision
+    private void BrickCollision()
+    {
+        for  (int i = 0;i< Bricks.Count; i++)
+        {
+            if (PinBall.Bounds.IntersectsWith(Bricks[i].Bounds))
+            {
+                ball_speedy = -ball_speedy;
+
+                GameArea.Children.Remove(Bricks[i]);
+
+                Bricks.RemoveAt(i);
+
+                break;
+            }
+        }
+        
     }
 
 
