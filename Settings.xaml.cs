@@ -8,11 +8,11 @@ public partial class Settings : ContentPage
         "White",
         "Red",
         "Blue",
-        "green",
-        "orange",
-        "pink",
-        "purple",
-        "midnight blue",
+        "Green",
+        "Orange",
+        "Pink",
+        "Purple",
+        "MidnightBlue",
 
     };
 
@@ -47,7 +47,7 @@ public partial class Settings : ContentPage
     private void loadSettings()
     {
         PaddleColourPicker.SelectedItem = Preferences.Get("PaddleColour", "White");
-        BallCoulourPicker.SelectedItem = Preferences.Get("BallColour", "pink");
+        BallCoulourPicker.SelectedItem = Preferences.Get("BallColour", "Pink");
         BrickColourPicker.SelectedItem = Preferences.Get("BrickColour", "Red");
         DifficultyPicker.SelectedItem = Preferences.Get("Difficulty", "Medium");
     }

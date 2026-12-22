@@ -34,6 +34,35 @@ public partial class Game : ContentPage
     //levels
     private int currentLevel = 1;
 
+    //colour
+    private Color brickColour = Colors.Red;
+
+    private List<string> ColourOption = new List<string>
+    {
+        "White",
+        "Red",
+        "Blue",
+        "Green",
+        "Orange",
+        "Pink",
+        "Purple",
+        "MidnightBlue",
+
+    };
+
+    private List<Color> ColourValues = new List<Color>
+    {
+
+        Colors.White,
+        Colors.Red,
+        Colors.Blue,
+        Colors.Green,
+        Colors.Orange,
+        Colors.Pink,
+        Colors.Purple,
+        Colors.MidnightBlue
+    };
+
     public string SelectedLevel
     {
         set
@@ -78,6 +107,8 @@ public partial class Game : ContentPage
     //async method that runs the game
     private async Task GameRun()
     {
+        //applies the settings from the settings page
+        ApplySettings();
         //makes the game visible
         GameArea.IsVisible = true;
 
@@ -210,7 +241,7 @@ public partial class Game : ContentPage
             {
                 BoxView brick = new BoxView();
 
-                brick.Color = Colors.Red;
+                brick.Color = brickColour;
                 brick.InputTransparent = true;
 
                 double x = (col * (brickWidth + spacing) + spacing / 2) / (1 - brickWidth);
@@ -368,6 +399,47 @@ public partial class Game : ContentPage
 
             CountDown.Text = "Level Complete! les go!!";
             CountDown.IsVisible = true;
+        }
+    }
+
+
+    private Color GetColor(String colour)
+    {
+        int index = ColourOption.IndexOf(colour);
+
+        if (index == -1)
+        {
+            return Colors.White;
+        }
+
+        return ColourValues[index];
+    }
+    private void ApplySettings()
+    {
+        String paddle = Preferences.Get("PaddleColour", "White");
+        String ball = Preferences.Get("BallColour", "Pink");
+        String brick = Preferences.Get("BrickColour", "Red");
+
+        Paddle.Color = GetColor(paddle);
+        PinBall.Color = GetColor(ball);
+        brickColour = GetColor(brick);
+
+        String difficulty = Preferences.Get("Difficulty", "Medium");
+
+        switch (difficulty)
+        {
+            case "Easy":
+                maxLives = 5;
+                break;
+
+            case "Medium":
+                maxLives = 3;
+                break;
+
+            case "Hard":
+                maxLives = 1;
+                break;
+                
         }
     }
 
