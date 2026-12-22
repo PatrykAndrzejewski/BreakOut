@@ -1,16 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BreakOut.MainPage">
+             x:Class="BreakOut.MainPage"
+             BackgroundColor="MediumPurple">
 
 
     <Grid
         RowDefinitions="*,Auto"
-        Padding="20">
+        Padding="5">
 
         <Label
             Grid.Row="0"
-            BackgroundColor="MidnightBlue"/>
+            BackgroundColor="MidnightBlue"
+            />
 
         <Label
             Grid.Row="0"
@@ -18,10 +20,32 @@
             HorizontalOptions="Center"
             VerticalOptions="Center"
             FontSize="150"
+            FontAttributes="Bold"
+            CharacterSpacing="5"
             TextDecorations="Underline"
+            TextColor="yellow">
+            
+                <Label.Shadow>
+                    <Shadow
+                        Brush="MediumPurple"
+                        Offset="10,10"
+                        Radius="10"
+                        Opacity="1"/>
+            </Label.Shadow>
+        </Label>
+
+        <Label
+            Grid.Row="0"
+            Text="By Patryk_Andrzejewski G00475312"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            FontSize="40"
             TextColor="MediumPurple"
             />
-            
+
+
+
+
 
         <Grid Grid.Row="1"
               ColumnDefinitions="*,2*,*"

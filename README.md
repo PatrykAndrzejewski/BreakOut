@@ -13,4 +13,4 @@
 #	5. brick collision detection
 #	6. a scoring system 
 
-# i will add more to this section as time goes on
+# i will add more to this section as time goes on<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />

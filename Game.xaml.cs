@@ -135,12 +135,13 @@ public partial class Game : ContentPage
             {
                 int previousLives = livesRemaining;
 
-                MovePinBall();
-                UpdateTimer();
+                MovePinBall();//moves le ball
+                UpdateTimer();//updates the timer
 
-                if (!gameRunning)
+                if (!gameRunning)//checks if the game is running
                     break;
 
+                //checks if the lives have changed since the last loop and if they have it dosent run the collision methods
                 if (previousLives == livesRemaining)
                 {
                     PaddleCollision();
@@ -150,17 +151,18 @@ public partial class Game : ContentPage
 
             }
 
-            await Task.Delay(10);//sets the speed of the game
+            await Task.Delay(10);//sets the speed of the game i can change this whenever
         }
         
     }
 
+    //mouse movement method
     private void Mouse_moved(object sender, PointerEventArgs e)
     {
-        var position = e.GetPosition(GameArea);
+        var position = e.GetPosition(GameArea);//gets the position of the mouse on the screen
 
-        if(position.HasValue)
-            MovePaddle(position.Value.X);
+        if (position.HasValue)//makes sure the position is valid
+            MovePaddle(position.Value.X);//moves the paddle with the mouse
     }
     //moves the paddle when the screen is tapped
     private void Screen_Tapped(object sender, TappedEventArgs e)
@@ -228,29 +230,30 @@ public partial class Game : ContentPage
     }
 
     //bricks
-    private void GenerateBricks(int rows, int columns)
+    private void GenerateBricks(int rows, int columns)//creates the bricks
     {
-        double spacing = 0.01;
+        double spacing = 0.01;//makes sure there is a small space between them
 
-        double brickWidth = (1.0 / columns) - spacing;
-        double brickhight = 0.04;
+        double brickWidth = (1.0 / columns) - spacing;//sets the brick width based on the number of columns and the spacing
+        double brickhight = 0.04;//sets the brick hight based on the screen size
 
+        //a nested for loop that creates the bricks based on the number of rows and cols
         for (int row = 0;row < rows;row++)
         {
             for (int col = 0;col < columns;col++)
             {
-                BoxView brick = new BoxView();
+                BoxView brick = new BoxView();//creates a new boxview object for each brick
 
-                brick.Color = brickColour;
-                brick.InputTransparent = true;
+                brick.Color = brickColour;//sets the brick colour based on the settings page
+                brick.InputTransparent = true;//makes sure the bricks dont interfere with the paddle movement
 
-                double x = (col * (brickWidth + spacing) + spacing / 2) / (1 - brickWidth);
+                double x = (col * (brickWidth + spacing) + spacing / 2) / (1 - brickWidth);//sets the brick position based on the column and spacing
 
-                double y = row * 0.05 + 0.02;
+                double y = row * 0.05 + 0.02;//same thing but for the rows and hight of the bricks
 
-                AbsoluteLayout.SetLayoutFlags(brick, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.All);
+                AbsoluteLayout.SetLayoutFlags(brick, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.All);//sets the layout flags to all so that the bricks are positioned correctly
 
-                AbsoluteLayout.SetLayoutBounds(brick, new Rect(x, y, brickWidth, brickhight));
+                AbsoluteLayout.SetLayoutBounds(brick, new Rect(x, y, brickWidth, brickhight));//sets the layout bounds based on the x and y position and the width and hight of the bricks
 
                 GameArea.Children.Add(brick);
                 Bricks.Add(brick);
@@ -258,11 +261,12 @@ public partial class Game : ContentPage
         }
     }
 
-    //load level hear for a bit befor i make le level select
+    //loads the level based on the level number
     private void LoadLevel(int level)
     {
         switch (level)
         {
+            //the first number is the rows the second is the columns and can be changed for diffrent level designs in  the future
             case 1:
                 GenerateBricks(2, 5);
                 break;
@@ -282,15 +286,16 @@ public partial class Game : ContentPage
     //brick collision
     private void BrickCollision()
     {
+        //for loop that checks if the ball hits a brick
         for  (int i = 0;i< Bricks.Count; i++)
         {
-            if (PinBall.Bounds.IntersectsWith(Bricks[i].Bounds))
+            if (PinBall.Bounds.IntersectsWith(Bricks[i].Bounds))//checks if the ball bounds hit the brick bounds
             {
-                ball_speedy = -ball_speedy;
+                ball_speedy = -ball_speedy;//reverses the ball direction when it hits a brick
 
-                GameArea.Children.Remove(Bricks[i]);
+                GameArea.Children.Remove(Bricks[i]);//makes the brick disapear when it is hit
 
-                Bricks.RemoveAt(i);
+                Bricks.RemoveAt(i);//removes the brick
 
                 //adds points for each hit broken brick
                 score += 100;//adds 100 points for each brick can be changed later ima keep it like this for now
@@ -329,12 +334,12 @@ public partial class Game : ContentPage
 
         }
 
-        for(int i = 0; i<livesRemaining;i++)
+        for(int i = 0; i<livesRemaining;i++)//runs trough all lives
         {
-            Image lifeImage = new Image();
+            Image lifeImage = new Image();//creates a new image object for each life
 
-            lifeImage.Source = "heart.png";
-            lifeImage.Aspect = Aspect.AspectFit;
+            lifeImage.Source = "heart.png";//sets the image to heart
+            lifeImage.Aspect = Aspect.AspectFit;//fills the column
             Grid.SetColumn(lifeImage, i);//sets the column of the life image to the current index
             Lives.Children.Add(lifeImage);//adds the life image to the lives stack layout
 
@@ -379,6 +384,8 @@ public partial class Game : ContentPage
                                                                 //it makes the label show the time in minutes and seconds
     }
 
+
+    //checks if the player has won the level
     private void CheckWin()
     {
         if (Bricks.Count == 0)
@@ -402,30 +409,34 @@ public partial class Game : ContentPage
         }
     }
 
-
+    //gets the colour from the string name of the colour
     private Color GetColor(String colour)
     {
-        int index = ColourOption.IndexOf(colour);
+        int index = ColourOption.IndexOf(colour);//gets the index of the colour in the list of colours
 
+        //if the colour is not found it returns white
         if (index == -1)
         {
             return Colors.White;
         }
 
-        return ColourValues[index];
+        return ColourValues[index];//returns the colour from the index
     }
+
+    //applies the settings from the settings page
     private void ApplySettings()
     {
-        String paddle = Preferences.Get("PaddleColour", "White");
-        String ball = Preferences.Get("BallColour", "Pink");
-        String brick = Preferences.Get("BrickColour", "Red");
+        String paddle = Preferences.Get("PaddleColour", "White");//gets the paddle colour from the settings page
+        String ball = Preferences.Get("BallColour", "Pink");//gets the ball colour from the settings page
+        String brick = Preferences.Get("BrickColour", "Red");//gets the brick colour from the settings page
 
-        Paddle.Color = GetColor(paddle);
-        PinBall.Color = GetColor(ball);
-        brickColour = GetColor(brick);
+        Paddle.Color = GetColor(paddle);//sets the paddle colour
+        PinBall.Color = GetColor(ball);//sets the ball colour
+        brickColour = GetColor(brick);//sets the brick colour
 
-        String difficulty = Preferences.Get("Difficulty", "Medium");
+        String difficulty = Preferences.Get("Difficulty", "Medium");//gets the difficulty from the settings page
 
+        //sets the max lives based on the difficulty i can change or add to this later to change difficulty lives
         switch (difficulty)
         {
             case "Easy":
@@ -443,31 +454,17 @@ public partial class Game : ContentPage
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
     //back button that goes back to the main menu
 
     private async void Back_Game(object sender, EventArgs e)
     {
         gameRunning = false;
         await Shell.Current.GoToAsync("..");
-        
-
-
     }
+
+    //start button that starts the game and runs the countdown
     private async void Start_Game_Click(object sender,EventArgs e)
     {
-
         await Count_down();
     }
 }
