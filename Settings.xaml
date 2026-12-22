@@ -2,16 +2,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BreakOut.Settings"
              Title="Settings">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <Button
+
+    <Grid
+        Padding="20"
+        RowDefinitions="*,Auto"
+        ColumnDefinitions="*,4,*"
+
+    <Button
             Text="To Main Page"
             Clicked="Back_Settings"
             Background="Beige"
             TextColor="Black"
             HorizontalOptions="Center"/>
-    </VerticalStackLayout>
+
 </ContentPage>

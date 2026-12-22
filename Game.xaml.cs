@@ -1,4 +1,7 @@
-using System.Runtime.CompilerServices;
+
+using System.Diagnostics;
+//this adds a way to acuratly tell time got it from
+//https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics?view=net-11.0
 
 namespace BreakOut;
 
@@ -38,6 +41,12 @@ public partial class Game : ContentPage
             currentLevel = int.Parse(value);
         }
     }
+
+    //score
+    private int score = 0;
+    private int elapsedSeconds = 0;
+    private Stopwatch gameTimer = new Stopwatch();//adds a stopwatch object that keeps the time elapsed
+
 
     //a field with the countdown timer that runs the game after its done
     private async Task Count_down()
@@ -82,8 +91,11 @@ public partial class Game : ContentPage
 
         //sets gameRunning to true
         gameRunning = true;
-       
-        
+
+        //score
+        score = 0;
+        ScoreScreen.Text = "Score: 0";
+        gameTimer.Restart();
         
 
         while (gameRunning)
@@ -91,7 +103,9 @@ public partial class Game : ContentPage
             if (GameArea.Width > 0 && GameArea.Height > 0)//makes sure the game area is a valid shap before running it
             {
                 int previousLives = livesRemaining;
+
                 MovePinBall();
+                UpdateTimer();
 
                 if (!gameRunning)
                     break;
@@ -100,6 +114,7 @@ public partial class Game : ContentPage
                 {
                     PaddleCollision();
                     BrickCollision();
+                    CheckWin();
                 }
 
             }
@@ -246,6 +261,10 @@ public partial class Game : ContentPage
 
                 Bricks.RemoveAt(i);
 
+                //adds points for each hit broken brick
+                score += 100;//adds 100 points for each brick can be changed later ima keep it like this for now
+                ScoreScreen.Text = $"Score: {score}";//updates the score screen with the new score
+
                 break;
             }
         }
@@ -257,12 +276,14 @@ public partial class Game : ContentPage
     {
 
         gameRunning = false;//stops the game
+        gameTimer.Stop();//stops the timer
+
         PinBall.IsVisible = false;//makes the ball disapear
         Paddle.IsVisible = false;//makes the paddle disapear
+        GameArea.IsVisible = false;//makes the game area disapear
 
         CountDown.Text = "Game Over Buddy";//makes the countdown text say game over
         CountDown.IsVisible = true;//makes the countdown apear
-        GameArea.IsVisible = false;//makes the game area disapear
     }
 
     //lives method
@@ -306,13 +327,48 @@ public partial class Game : ContentPage
     //reset ball method
     private void ResetBall()
     {
+        //resets the ball the the center of the screen
         ball_x = 0.5;
         ball_y = 0.5;
         ball_speedx = 0.000;
         ball_speedy = 0.005;
 
+        //makes sure the ball stays consistant with the screen size
         double ballSize = Math.Min(GameArea.Width, GameArea.Height) * 0.025;
         AbsoluteLayout.SetLayoutBounds(PinBall, new Rect(ball_x, ball_y, ballSize, ballSize));
+    }
+
+    //Timer
+    private void UpdateTimer()
+    {
+        elapsedSeconds = (int)gameTimer.Elapsed.TotalSeconds;//sets to the total secs that elapsed
+
+        TimerScreen.Text = gameTimer.Elapsed.ToString(@"mm\:ss");//was confused on how to work this and found this format from
+                                                                //https://stackoverflow.com/questions/28651454/formatting-a-timer-to-mmss-from-seconds
+                                                                //it makes the label show the time in minutes and seconds
+    }
+
+    private void CheckWin()
+    {
+        if (Bricks.Count == 0)
+        {
+            gameRunning = false;
+
+            gameTimer.Stop();
+
+            int timeBonus = Math.Max(0, 1000 - elapsedSeconds * 10);//bonus points for finnishing the level befor the timer
+                                                                    //0 to 1000 seconds gives a bonus of 10 points per second left
+            int livesbonuse = livesRemaining * 250;//bonus points for remaining lives
+
+            score += timeBonus + livesbonuse;//adds the bonus points to the score
+
+            ScoreScreen.Text = "Score: " + score;
+
+            GameArea.IsVisible = false;
+
+            CountDown.Text = "Level Complete! les go!!";
+            CountDown.IsVisible = true;
+        }
     }
 
 
@@ -327,7 +383,7 @@ public partial class Game : ContentPage
 
 
 
-
+    //back button that goes back to the main menu
 
     private async void Back_Game(object sender, EventArgs e)
     {

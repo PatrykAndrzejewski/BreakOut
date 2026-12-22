@@ -10,13 +10,29 @@
 
         <Grid 
             Grid.Row="0"
-            ColumnDefinitions="*,3*">
+            ColumnDefinitions="*,2*,*">
 
             <Grid
                 x:Name="Lives"
                 Grid.Row="0"
                 ColumnSpacing="5"
                 IsVisible="False"/>
+
+            <Label
+                x:Name="ScoreScreen"
+                Grid.Column="1"
+                Text="Score: 0"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="MediumPurple"/>
+
+            <Label
+                x:Name="TimerScreen"
+                Grid.Column="2"
+                Text="00:00"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                TextColor="MediumPurple"/>
 
         </Grid>
 
