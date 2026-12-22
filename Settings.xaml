@@ -6,13 +6,61 @@
     <Grid
         Padding="20"
         RowDefinitions="*,Auto"
-        ColumnDefinitions="*,4,*"
+        ColumnDefinitions="*,4*,*">
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Grid.Column="1"
+            Spacing="15"
+            VerticalOptions="Center">
+
+            <Label 
+                Text="Settings"
+                FontSize="40"
+                TextColor="MediumPurple"
+                HorizontalOptions="Center"/>
+
+            <Label 
+                Text="Paddle Colour"/>
+
+            <Picker
+                x:Name="PaddleColourPicker"/>
+
+            <Label
+                Text="Ball Colour"/>
+
+            <Picker
+                x:Name="BallCoulourPicker"/>
+
+            <Label
+                Text="Brick colour"/>
+
+            <Picker
+                x:Name="BrickColourPicker"/>
+
+            <Label
+                Text="Difficulty"/>
+
+
+            <Picker
+                x:Name="DifficultyPicker"/>
+
+
+            <Button    
+                Text="Save Settings"
+                Clicked="Save_Settings"/>
+
+
+        </VerticalStackLayout>
 
     <Button
-            Text="To Main Page"
+            Grid.Row="1"
+            Grid.Column="2"
+            Text="Back"
             Clicked="Back_Settings"
             Background="Beige"
             TextColor="Black"
             HorizontalOptions="Center"/>
+    </Grid>
 
 </ContentPage>
