@@ -23,7 +23,7 @@ public partial class Game : ContentPage
     private double ball_speedy = 0.005;
 
     //lives veriables
-    private int maxLives = 3;
+    private int maxLives = 8;
     private int livesRemaining;
     //a list that holds the bricks
     private List<BoxView> Bricks = new List<BoxView>();
@@ -75,20 +75,32 @@ public partial class Game : ContentPage
         //bricks setup
         LoadLevel(currentLevel);
 
-        //sets gameRunning to true
-        gameRunning = true;
-        livesRemaining= maxLives;
+        //lives update
+        livesRemaining = maxLives;
         Lives.IsVisible = true;
         UpdateLives();
+
+        //sets gameRunning to true
+        gameRunning = true;
+       
+        
+        
 
         while (gameRunning)
         {
             if (GameArea.Width > 0 && GameArea.Height > 0)//makes sure the game area is a valid shap before running it
             {
+                int previousLives = livesRemaining;
                 MovePinBall();
-                PaddleCollision();
-                BrickCollision();
 
+                if (!gameRunning)
+                    break;
+
+                if (previousLives == livesRemaining)
+                {
+                    PaddleCollision();
+                    BrickCollision();
+                }
 
             }
 
@@ -141,7 +153,7 @@ public partial class Game : ContentPage
             ball_speedy = -ball_speedy;
         if (ball_y >= 1)//if the ball hits the bottomn of the screen it is GameOver
         {
-            GameOver();
+            LoseLife();
             return;
         }
 
@@ -276,6 +288,31 @@ public partial class Game : ContentPage
 
         }
 
+    }
+
+    //lose life method
+    private void LoseLife()
+    {
+        livesRemaining--;//subtracts one from the lives remaining
+        UpdateLives();//updates the lives stack layout
+        if (livesRemaining <= 0)
+            GameOver();
+
+        else
+            ResetBall();
+
+    }
+
+    //reset ball method
+    private void ResetBall()
+    {
+        ball_x = 0.5;
+        ball_y = 0.5;
+        ball_speedx = 0.000;
+        ball_speedy = 0.005;
+
+        double ballSize = Math.Min(GameArea.Width, GameArea.Height) * 0.025;
+        AbsoluteLayout.SetLayoutBounds(PinBall, new Rect(ball_x, ball_y, ballSize, ballSize));
     }
 
 
