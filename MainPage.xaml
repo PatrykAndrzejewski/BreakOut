@@ -10,48 +10,50 @@
 
         <Label
             Grid.Row="0"
-            BackgroundColor="MidnightBlue"
-            />
-        <VerticalStackLayout
-            Padding="0,0,0,30"
-            Grid.Row="1"
-            BackgroundColor="Black"
-            >
+            BackgroundColor="MidnightBlue"/>
 
-            <Button 
-                
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,2*,*"
+              BackgroundColor="Black">
+
+            <VerticalStackLayout
+            Grid.Column="1"
+            Spacing="20"
+            Padding="0,40,0,30">
+
+                <Button 
                 Clicked="Start_Clicked"
                 Text="StartGame"
                 FontSize="30"
                 TextColor="Yellow"
-                Margin="250,40,250,20"/>
-            
-            <Button
-                Clicked="LevelSelect_Clicked"
-                Text="Select Level"
+                BackgroundColor="MediumPurple"/>
+
+                <Picker
+                x:Name="LevelPicker"
                 FontSize="30"
                 TextColor="Yellow"
-                Margin="250,20"/>
+                HorizontalOptions="Fill"
+                BackgroundColor="MediumPurple"
+                HorizontalTextAlignment="Center"/>
 
-            <Button
+
+                <Button
                 Clicked="Settings_Clicked"
-                
                 Text="Settings"
                 FontSize="30"
                 TextColor="Yellow"
-                Margin="250,20"
+                BackgroundColor="MediumPurple"
                 />
 
-            <Button
+                <Button
                 Clicked="Quit_Clicked"
                 Text="Quit Game"
                 FontSize="30"
                 TextColor="Red"
-                Margin="250,20,250,200"/>
-            
+                BackgroundColor="MediumPurple"/>
 
-
-        </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
 
     </Grid>
 

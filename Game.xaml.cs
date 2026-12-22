@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace BreakOut;
 
+[QueryProperty(nameof(SelectedLevel), "level")]
 public partial class Game : ContentPage
 {
 	public Game()
@@ -25,6 +26,14 @@ public partial class Game : ContentPage
 
     //levels
     private int currentLevel = 1;
+
+    public string SelectedLevel
+    {
+        set
+        {
+            currentLevel = int.Parse(value);
+        }
+    }
 
     //a field with the countdown timer that runs the game after its done
     private async Task Count_down()
@@ -199,6 +208,8 @@ public partial class Game : ContentPage
             case 3:
                 GenerateBricks(5, 10);
                 break;
+
+          
         }
     }
 
@@ -220,14 +231,18 @@ public partial class Game : ContentPage
         }
         
     }
+
+    //game over method
     private void GameOver()
     {
-        gameRunning = false;
-        PinBall.IsVisible = false;
 
-        CountDown.Text = "Game Over Buddy";
-        CountDown.IsVisible = true;
-        GameArea.IsVisible = false;
+        gameRunning = false;//stops the game
+        PinBall.IsVisible = false;//makes the ball disapear
+        Paddle.IsVisible = false;//makes the paddle disapear
+
+        CountDown.Text = "Game Over Buddy";//makes the countdown text say game over
+        CountDown.IsVisible = true;//makes the countdown apear
+        GameArea.IsVisible = false;//makes the game area disapear
     }
 
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Maui.Graphics.Text;
+using System.Collections.ObjectModel;
 
 namespace BreakOut
 {
@@ -7,19 +8,32 @@ namespace BreakOut
         public MainPage()
         {
             InitializeComponent();
+
+            LevelPicker.ItemsSource = Levels;
+            LevelPicker.SelectedIndex = 0;
         }
 
         //start button
         private async void Start_Clicked(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("Game");
+            int level = LevelPicker.SelectedIndex + 1;
+            await Shell.Current.GoToAsync($"Game?level={level}");
         }
 
-        // Level Select button
-        private async void LevelSelect_Clicked(object sender, EventArgs e)
+        private ObservableCollection<string> Levels = new ObservableCollection<string>()
         {
-            await Shell.Current.GoToAsync("LevelSelect");
-        }
+            "Level 1",
+            "Level 2",
+            "Level 3"
+        };
+
+
+
+        // Level Select button
+        //private async void LevelSelect_Clicked(object sender, EventArgs e)
+        //{
+        //  await Shell.Current.GoToAsync("LevelSelect");
+        //}
 
         // Setting button 
         private async void Settings_Clicked(object sender, EventArgs e)
