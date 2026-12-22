@@ -120,8 +120,13 @@ public partial class Game : ContentPage
 
         if (ball_x <= 0 || ball_x >= 1)
             ball_speedx = -ball_speedx;//reverses the ball movement when the ball hits the side of the screen
-        if (ball_y <= 0 || ball_y >= 1)
-            ball_speedy = -ball_speedy;//dose the same this but for the y cordinates
+        if (ball_y <= 0)
+            ball_speedy = -ball_speedy;
+        if (ball_y >= 1)//if the ball hits the bottomn of the screen it is GameOver
+        {
+            GameOver();
+            return;
+        }
 
         double ballSize = Math.Min(GameArea.Width, GameArea.Height) * 0.025;//changes the ball size based on the screen size
 
@@ -214,6 +219,15 @@ public partial class Game : ContentPage
             }
         }
         
+    }
+    private void GameOver()
+    {
+        gameRunning = false;
+        PinBall.IsVisible = false;
+
+        CountDown.Text = "Game Over Buddy";
+        CountDown.IsVisible = true;
+        GameArea.IsVisible = false;
     }
 
 
