@@ -9,6 +9,8 @@ public partial class Game : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    //veriables
     //game running check
     private bool gameRunning = false;
     //ball variables
@@ -20,7 +22,9 @@ public partial class Game : ContentPage
     private double ball_speedx = 0.000;
     private double ball_speedy = 0.005;
 
-    //brickers
+    //lives veriables
+    private int maxLives = 3;
+    private int livesRemaining;
     //a list that holds the bricks
     private List<BoxView> Bricks = new List<BoxView>();
 
@@ -73,6 +77,9 @@ public partial class Game : ContentPage
 
         //sets gameRunning to true
         gameRunning = true;
+        livesRemaining= maxLives;
+        Lives.IsVisible = true;
+        UpdateLives();
 
         while (gameRunning)
         {
@@ -81,6 +88,7 @@ public partial class Game : ContentPage
                 MovePinBall();
                 PaddleCollision();
                 BrickCollision();
+
 
             }
 
@@ -243,6 +251,31 @@ public partial class Game : ContentPage
         CountDown.Text = "Game Over Buddy";//makes the countdown text say game over
         CountDown.IsVisible = true;//makes the countdown apear
         GameArea.IsVisible = false;//makes the game area disapear
+    }
+
+    //lives method
+    private void UpdateLives()
+    {
+        Lives.Children.Clear();//clears the lives stack layout
+        Lives.ColumnDefinitions.Clear();//clears the lives column definitions
+
+        for(int i =  0;i < maxLives; i++)
+        {
+            Lives.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Star });//adds a column definition for each life
+
+        }
+
+        for(int i = 0; i<livesRemaining;i++)
+        {
+            Image lifeImage = new Image();
+
+            lifeImage.Source = "heart.png";
+            lifeImage.Aspect = Aspect.AspectFit;
+            Grid.SetColumn(lifeImage, i);//sets the column of the life image to the current index
+            Lives.Children.Add(lifeImage);//adds the life image to the lives stack layout
+
+        }
+
     }
 
 
